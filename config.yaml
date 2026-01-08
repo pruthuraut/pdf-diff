@@ -1,0 +1,40 @@
+# Visual Difference Engine Configuration
+
+# Rendering Settings
+rendering:
+  dpi: 300  # Resolution for PDF rasterization
+  image_format: "PNG"  # Output image format
+
+# Color Scheme
+colors:
+  addition: "#00FF00"  # Green for additions
+  deletion: "#FF0000"  # Red for deletions
+  alpha: 0.35  # Transparency (0.0 - 1.0)
+
+# Comparison Settings
+comparison:
+  method: "pixel"  # Options: "pixel" or "feature"
+  pixel_threshold: 10  # Sensitivity for pixel differences (0-255)
+  feature_threshold: 0.7  # Similarity threshold for feature matching (0.0-1.0)
+  min_change_area: 100  # Minimum pixel area to highlight (reduces noise)
+
+# Layout Analysis
+layout:
+  text_density_threshold: 0.3  # Threshold for classifying text zones
+  edge_detection_threshold: 50  # Canny edge detection threshold
+  min_zone_size: 500  # Minimum zone size in pixels
+
+# Output Settings
+output:
+  grayscale_base: false  # Convert base to grayscale for better contrast
+  optimize_pdf: true  # Compress output PDF
+  include_summary: true  # Generate summary page
+  metadata:
+    title: "PDF Visual Difference Report"
+    author: "Visual Difference Engine"
+    subject: "Document Comparison"
+
+# Performance
+performance:
+  max_workers: 4  # Number of parallel workers for multi-page processing
+  cache_enabled: true  # Cache intermediate results
